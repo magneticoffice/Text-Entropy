@@ -25,5 +25,14 @@ User manual: [PDF](TXT_User_Manual_EN.pdf) · [Word](TXT_User_Manual_EN.docx)
 
 ## Authors
 
-Department of Physics, National Central University, Taiwan  
-國立中央大學 物理學系
+Chun-Chuen Yang（楊仲準）  
+Magnetic and Energy Materials Laboratory, Department of Physics, National Central University, Taiwan  
+國立中央大學物理學系 磁性與能源材料實驗室
+
+[線上版 Online version](https://sites.google.com/view/magneticenergylab/%E5%85%AC%E7%94%A8%E7%A8%8B%E5%BC%8F/%E6%96%87%E6%9C%AC%E8%A9%9E%E9%A1%9E%E7%86%B5%E5%88%86%E6%9E%90) · [實驗室網站 Laboratory website](https://sites.google.com/view/magneticenergylab/)
+
+## Acknowledgements
+
+Supported by the National Science and Technology Council (NSTC), Taiwan, including grant NSTC 115-2112-M-008-019.
+
+本程式之開發感謝國家科學及技術委員會（NSTC）卓越領航研究計畫「溶劑脫附輔助有序化奈米孔洞骨架結構：機制與性能提升」及專題研究計畫「高熵尖晶石氧化物之基礎物性、AI 輔助 EXAFS 局域結構分析與磁場調控電池應用研究」（計畫編號：NSTC 115-2112-M-008-019）之支持。
