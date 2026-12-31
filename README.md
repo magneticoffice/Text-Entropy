@@ -1,6 +1,6 @@
 # Lexical Class Entropy Lab
 
-**Lexical Class Entropy Lab v2.0** · Word-class statistics and entropy of Chinese and English text.
+**Lexical Class Entropy Lab v2.1** · Word-class statistics and entropy of Chinese and English text.
 
 ## Quick start
 
