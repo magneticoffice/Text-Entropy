@@ -2,6 +2,8 @@
 
 **Lexical Class Entropy Lab v2.1** · Word-class statistics and entropy of Chinese and English text.
 
+**Updated 2027-01-02:** new window interface (LabWeb beta 2.7) with corrections to file import and export, autosave, and the Stop button. Work autosaved by the former interface is not shown in the new one, but project files saved with "Export project" can be imported. The manuals still show the former interface. The former version remains in the commit history.
+
 ## Quick start
 
 1. Choose [文本詞類熵分析_En.html](%E6%96%87%E6%9C%AC%E8%A9%9E%E9%A1%9E%E7%86%B5%E5%88%86%E6%9E%90_En.html) for English or [文本詞類熵分析_Zh.html](%E6%96%87%E6%9C%AC%E8%A9%9E%E9%A1%9E%E7%86%B5%E5%88%86%E6%9E%90_Zh.html) for Traditional Chinese. On GitHub, select **Download raw file**. You can also use **Code → Download ZIP** and extract the archive.
@@ -16,6 +18,8 @@ Both files contain the same application with different default languages. A fing
 User manual: [PDF](TXT_User_Manual_EN.pdf) · [Word](TXT_User_Manual_EN.docx)
 
 ## 繁體中文
+
+**2027-01-02 更新**：改為新的視窗介面（LabWeb beta 2.7），並修正檔案匯入與匯出、自動存檔及停止按鈕的問題。舊介面自動存檔的內容不會出現在新介面；用「匯出專案」存下的專案檔可以匯入。使用手冊仍是舊介面的畫面。舊版保留在版本紀錄（commit history）中。
 
 統計中英文文本的詞彙與詞類（中文 12 類、英文 8 類），以熵與複雜度衡量詞類序列的有序程度，並可用 Burrows’ Delta 與主成分分析比較多篇文本的寫作指紋。
 
