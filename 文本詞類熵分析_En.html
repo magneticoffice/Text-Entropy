@@ -17,23 +17,38 @@ pre();const src='('+pre+')();\n';const B=window.Blob;window.Blob=new Proxy(B,{co
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>文本詞類熵分析</title>
 <script id="lwFrameJs">
-/* A page that embeds this program may give it a frame much taller than the 16:9 work area. Windows and messages are placed in the
-   middle or at the bottom of the frame and would then be out of sight. Such a frame gets an inner frame of the right height. */
+/* A page that embeds this program decides the size of its frame.
+   Much taller than the 16:9 work area: windows and messages in the middle or at the bottom of the frame would be out of sight, so
+   the program is shown in an inner frame of the right height.
+   Too small to work in (an embedded frame on a phone): a button opens the program in a tab of its own. */
 (() => {
   if (window.top === window) return;
-  const H = () => { const w = innerWidth, h = innerHeight; return h > w * 1.05 && w < 1000 ? w * 16 / 9 : w * 9 / 16; }, tall = () => innerHeight > H() * 1.25;
-  const q = location.search;
+  const q = location.search, here = location.pathname;
   if (q === '?inner') return;
-  if (!tall() && q !== '?tall') {          // the frame may get its final height later; an untouched page is then opened again
-    let used = false; for (const t of ['pointerdown', 'keydown', 'drop']) addEventListener(t, () => { used = true; }, true);
-    addEventListener('resize', e => { if (e.isTrusted && !used && tall()) { used = true; location.replace(location.pathname + '?tall' + location.hash); } });
+  const H = () => { const w = innerWidth, h = innerHeight; return h > w * 1.05 && w < 1000 ? w * 16 / 9 : w * 9 / 16; }, tall = () => innerHeight > H() * 1.25;
+  const small = () => innerWidth > 0 && innerHeight > 0 && innerWidth < 800 && innerHeight < 460;
+  // instead of the program: the rest of this copy is taken as hidden text and never runs
+  const only = (css, html) => {
+    document.documentElement.className = ''; document.documentElement.style.cssText = 'margin:0;height:auto;background:transparent';
+    document.write('</head><body style="margin:0;background:transparent;overflow:hidden"><style>' + css + '</style>' + html + '<plaintext style="display:none">');
+  };
+  if (small() && q !== '?here') {
+    const en = /_en\.html$/i.test(here);
+    only('#lwOpen{box-sizing:border-box;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;background:#14233f;color:#e8eef8;text-align:center;font:15px/1.4 "Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}#lwOpen b{font-size:17px}#lwOpen a.go{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;background:#2563eb;color:#fff;font-size:17px;font-weight:700;text-decoration:none}#lwOpen a.in{color:#b9c9e6;font-size:13px;padding:4px 8px}#lwOpen a:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}',
+      '<div id="lwOpen"><b></b><a class="go" target="_blank" rel="noopener">' + (en ? 'Open the program in a new tab' : '在新分頁開啟程式') + '</a><a class="in">' + (en ? 'Use it in this small frame' : '仍在這個小框內使用') + '</a></div>');
+    const box = document.getElementById('lwOpen');
+    box.querySelector('b').textContent = 'Text Part-of-Speech Entropy Analysis'; box.querySelector('.go').href = here; box.querySelector('.in').href = here + '?here';
+    addEventListener('resize', () => { if (innerWidth && !small()) location.replace(here + (tall() ? '?tall' : '')); });   // the frame has become large enough
     return;
   }
-  // the rest of this copy is taken as hidden text and never runs; only the inner frame shows and runs the program
-  document.documentElement.className = ''; document.documentElement.style.cssText = 'margin:0;height:auto;background:transparent';
-  document.write('</head><body style="margin:0;background:transparent;overflow:hidden"><iframe id="lwInner" allow="clipboard-write; fullscreen" style="display:block;border:0;width:100%"></iframe><plaintext style="display:none">');
+  if (!tall() && q !== '?tall') {          // the frame may get its final height later; an untouched page is then opened again
+    let used = false; for (const t of ['pointerdown', 'keydown', 'drop']) addEventListener(t, () => { used = true; }, true);
+    addEventListener('resize', e => { if (e.isTrusted && !used && tall()) { used = true; location.replace(here + '?tall' + location.hash); } });
+    return;
+  }
+  only('', '<iframe id="lwInner" allow="clipboard-write; fullscreen" style="display:block;border:0;width:100%"></iframe>');
   const f = document.getElementById('lwInner'), size = () => { f.style.height = tall() ? Math.round(H()) + 'px' : '100vh'; };
-  f.title = document.title; size(); addEventListener('resize', size); f.src = location.pathname + '?inner' + location.hash;
+  f.title = document.title; size(); addEventListener('resize', size); f.src = here + '?inner' + location.hash;
 })();
 </script>
 <script id="lwNavJs">
